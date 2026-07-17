@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_product_pricelist_item_form_discount_group" model="ir.ui.view">
+        <field name="name">product.pricelist.item.form.discount.group</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_form_view"/>
+        <field name="arch" type="xml">
+            <field name="categ_id" position="after">
+                <field
+                    name="discount_group_id"
+                    options="{'no_create': True}"
+                    invisible="display_applied_on != '3_discount_group'"
+                    placeholder="Select a discount group"
+                />
+                <field
+                    name="package_type_id"
+                    invisible="display_applied_on != '3_discount_group'"
+                    placeholder="Select or create a package type"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_product_pricelist_item_search_discount_group" model="ir.ui.view">
+        <field name="name">product.pricelist.item.search.discount.group</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_view_search"/>
+        <field name="arch" type="xml">
+            <field name="pricelist_id" position="before">
+                <field name="discount_group_id"/>
+                <field name="package_type_id"/>
+            </field>
+            <filter name="groupby_vendor" position="before">
+                <filter
+                    string="Discount Group"
+                    name="groupby_discount_group"
+                    domain="[('applied_on', '=', '4_discount_group')]"
+                    context="{'group_by': 'discount_group_id'}"
+                />
+                <filter
+                    string="Package Type"
+                    name="groupby_package_type"
+                    domain="[('package_type_id', '!=', False)]"
+                    context="{'group_by': 'package_type_id'}"
+                />
+            </filter>
+        </field>
+    </record>
+
+</odoo>
